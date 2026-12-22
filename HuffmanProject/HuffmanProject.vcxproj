@@ -146,7 +146,7 @@
     <ClCompile Include="HuffmanTree.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include=".Frequency.h" />
+    <ClInclude Include="Frequency.h" />
     <ClInclude Include="Compression.h" />
     <ClInclude Include="Decompression.h" />
     <ClInclude Include="HuffmanTree.h" />
