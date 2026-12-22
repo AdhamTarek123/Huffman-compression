@@ -144,12 +144,14 @@
     <ClCompile Include="Frequency.cpp" />
     <ClCompile Include="HuffmanProject.cpp" />
     <ClCompile Include="HuffmanTree.cpp" />
+    <ClCompile Include="LinkedList.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Frequency.h" />
     <ClInclude Include="Compression.h" />
     <ClInclude Include="Decompression.h" />
     <ClInclude Include="HuffmanTree.h" />
+    <ClInclude Include="LinkedList.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
