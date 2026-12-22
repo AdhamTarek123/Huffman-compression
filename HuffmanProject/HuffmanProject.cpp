@@ -1,20 +1,61 @@
-// HuffmanProject.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <string>
+#include <map>
+#include "Frequency.h"
+#include "HuffmanTree.h"
+#include "Compression.h"
+#include "Decompression.h"
+
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    string text;
+
+    cout << "===== Huffman Compression =====\n";
+
+    cout << "Enter your text: ";
+    getline(cin, text);
+
+    map<char, int> frequency;
+    frequency = calculateFrequency(text);
+
+    cout << "\nFrequency Table:\n";
+
+    for (auto item : frequency)
+    {
+        cout << item.first << " : "
+            << item.second << endl;
+    }
+
+    Node* root = buildHuffmanTree(frequency);
+
+    map<char, string> codes;
+    generateCodes(root, "", codes);
+
+    cout << "\nHuffman Codes:\n";
+
+    for (auto item : codes)
+    {
+        cout << item.first << " : "
+            << item.second << endl;
+    }
+
+    string compressed = compressText(text, codes);
+
+    cout << "\nCompressed Text: "
+        << compressed << endl;
+
+    string decompressed = decompressText(compressed, root);
+
+    cout << "\nDecompressed Text: "
+        << decompressed << endl;
+
+    cout << "\nOriginal Size: "
+        << text.size() * 8 << " bits";
+
+    cout << "\nEncoded Size: "
+        << compressed.size() << " bits\n";
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
