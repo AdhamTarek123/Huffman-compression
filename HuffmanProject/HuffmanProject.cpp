@@ -5,11 +5,40 @@
 #include "HuffmanTree.h"
 #include "Compression.h"
 #include "Decompression.h"
-
+#include "RecursiveCompression.h"
 using namespace std;
 
 int main()
 {
+    int choice;
+
+cout << "\n===== Huffman System =====\n";
+cout << "1. Normal Compression\n";
+cout << "2. Recursive Compression\n";
+cout << "3. Recursive Decompression\n";
+cout << "Enter your choice: ";
+
+cin >> choice;
+cin.ignore(10000, '\n');
+
+if (choice == 2 || choice == 3)
+{
+    string filename;
+
+    cout << "Enter original filename: ";
+    getline(cin, filename);
+
+    if (choice == 2)
+        return recursiveCompress(filename) ? 0 : 1;
+    else
+        return recursiveDecompress(filename) ? 0 : 1;
+}
+
+if (choice != 1)
+{
+    cout << "Invalid choice\n";
+    return 1;
+}
     string text;
 
     cout << "===== Huffman Compression =====\n";
