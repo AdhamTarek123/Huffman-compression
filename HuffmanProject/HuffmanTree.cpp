@@ -65,9 +65,11 @@ void generateCodes(Node* root, string code,
     generateCodes(root->left, code + "0", codes);
     generateCodes(root->right, code + "1", codes);
 }
-void saveCodes(map<char, string> codes)
+void saveCodes(map<char, string> codes, int originalBitCount)
 {
     ofstream file("codes.cod");
+    file << originalBitCount << "\n";
+    file << codes.size() << "\n";
 
     for (auto item : codes)
     {

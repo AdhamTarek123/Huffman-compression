@@ -60,17 +60,27 @@ int main()
 
     vector<unsigned char> packedData = packbits(compressed);
 
-    cout << "\nPacked Size: "
-        << packedData.size() << " bytes\n";
-
-    if (writecompressedfile("compressed.bin", packedData))
-    {
-        cout << "Binary file saved successfully!\n";
-    }
-    else
-    {
-        cout << "Error saving binary file!\n";
-    }
-
+cout << "\nPacked Size: "
+     << packedData.size() << " bytes\n";
+if (packedData.size() > text.size())
+{
+    cout << "error: compressed file is larger than original file\n";
+    return 1;
+}
+if (writecompressedfile("hello.txt.com", packedData))
+{
+    cout << "Binary file saved successfully!\n";
+    saveCodes(codes , compressed.size());
+    decompressFile("hello.txt.com");
+    vector<unsigned char> loadedData =
+    readCompressedFile("hello.txt.com");
+    string unpacked = unpackBits(loadedData, compressed.size());
+    string restoredText = decompressText(unpacked, root);
+    cout << "\nDecompressed From File: " << restoredText << "\n";
+}
+else
+{
+    cout << "Error saving binary file!\n";
+}
     return 0;
 }
