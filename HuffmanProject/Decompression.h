@@ -1,4 +1,8 @@
 #pragma once
 #include "HuffmanTree.h"
 #include <string>
+#include <vector>
+using namespace std;
 string decompressText(string compressed, Node* root);
+vector<unsigned char> readCompressedFile(string filename);
+string unpackBits(const vector<unsigned char>& pakedData,int originalBitcount);

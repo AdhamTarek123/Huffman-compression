@@ -64,6 +64,11 @@ cout << "\nPacked Size: "
 if (writecompressedfile("compressed.bin", packedData))
 {
     cout << "Binary file saved successfully!\n";
+    vector<unsigned char> loadedData =
+    readCompressedFile("compressed.bin");
+    string unpacked = unpackBits(loadedData, compressed.size());
+    string restoredText = decompressText(unpacked, root);
+    cout << "\nDecompressed From File: " << restoredText << "\n";
 }
 else
 {
