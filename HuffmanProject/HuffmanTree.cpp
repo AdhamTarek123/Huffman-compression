@@ -1,43 +1,53 @@
 #include "HuffmanTree.h"
+#include <fstream>
+#include <list>
 
 Node* buildHuffmanTree(map<char, int> frequency)
 {
-    priority_queue<Node*, vector<Node*>, Compare> pq;
+    list<Node*> nodes;
 
     for (auto item : frequency)
     {
         Node* node = new Node;
-
         node->ch = item.first;
         node->freq = item.second;
         node->left = nullptr;
         node->right = nullptr;
 
-        pq.push(node);
+        nodes.push_back(node);
     }
 
-    if (pq.empty())
-        return nullptr;
+    nodes.sort([](Node* a, Node* b)
+        {
+            return a->freq < b->freq;
+        });
 
-    while (pq.size() > 1)
+    while (nodes.size() > 1)
     {
-        Node* left = pq.top();
-        pq.pop();
+        Node* left = nodes.front();
+        nodes.pop_front();
 
-        Node* right = pq.top();
-        pq.pop();
+        Node* right = nodes.front();
+        nodes.pop_front();
 
         Node* parent = new Node;
-
         parent->ch = '\0';
         parent->freq = left->freq + right->freq;
         parent->left = left;
         parent->right = right;
 
-        pq.push(parent);
+        nodes.push_back(parent);
+
+        nodes.sort([](Node* a, Node* b)
+            {
+                return a->freq < b->freq;
+            });
     }
 
-    return pq.top();
+    if (nodes.empty())
+        return nullptr;
+
+    return nodes.front();
 }
 
 void generateCodes(Node* root, string code,
@@ -54,4 +64,15 @@ void generateCodes(Node* root, string code,
 
     generateCodes(root->left, code + "0", codes);
     generateCodes(root->right, code + "1", codes);
+}
+void saveCodes(map<char, string> codes)
+{
+    ofstream file("codes.cod");
+
+    for (auto item : codes)
+    {
+        file << (int)item.first << " " << item.second << endl;
+    }
+
+    file.close();
 }
