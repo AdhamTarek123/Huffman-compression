@@ -68,6 +68,8 @@ if (packedData.size() > text.size())
 if (writecompressedfile("hello.txt.com", packedData))
 {
     cout << "Binary file saved successfully!\n";
+    saveCodes(codes , compressed.size());
+    decompressFile("hello.txt.com");
     vector<unsigned char> loadedData =
     readCompressedFile("hello.txt.com");
     string unpacked = unpackBits(loadedData, compressed.size());
