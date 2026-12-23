@@ -56,6 +56,18 @@ int main()
 
     cout << "\nEncoded Size: "
         << compressed.size() << " bits\n";
+vector<unsigned char> packedData = packbits(compressed);
 
+cout << "\nPacked Size: "
+     << packedData.size() << " bytes\n";
+
+if (writecompressedfile("compressed.bin", packedData))
+{
+    cout << "Binary file saved successfully!\n";
+}
+else
+{
+    cout << "Error saving binary file!\n";
+}
     return 0;
 }
