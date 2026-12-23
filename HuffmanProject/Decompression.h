@@ -1,10 +1,16 @@
 #pragma once
+
 #include "HuffmanTree.h"
 #include <string>
-#include <vector>
+#include <map>
+
 using namespace std;
+
 string decompressText(string compressed, Node* root);
-vector<unsigned char> readCompressedFile(string filename);
-string unpackBits(const vector<unsigned char>& packedData, int originalBitcount);
-Node* loadcodes(string filename, int& originalBitCount);
-bool decompressFile(string filename);
+
+map<char, string> loadCodes(string filename);
+
+string decompressTextFromCodes(
+    string compressed,
+    map<char, string> codes
+);

@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include <vector>
+
 #include "Frequency.h"
 #include "HuffmanTree.h"
 #include "Compression.h"
@@ -13,15 +15,12 @@ int main()
     string text;
 
     cout << "===== Huffman Compression =====\n";
-
     cout << "Enter your text: ";
     getline(cin, text);
 
-    map<char, int> frequency;
-    frequency = calculateFrequency(text);
+    map<char, int> frequency = calculateFrequency(text);
 
     cout << "\nFrequency Table:\n";
-
     for (auto item : frequency)
     {
         cout << item.first << " : "
@@ -32,9 +31,9 @@ int main()
 
     map<char, string> codes;
     generateCodes(root, "", codes);
+    saveCodes(codes);
 
     cout << "\nHuffman Codes:\n";
-
     for (auto item : codes)
     {
         cout << item.first << " : "
@@ -46,7 +45,9 @@ int main()
     cout << "\nCompressed Text: "
         << compressed << endl;
 
-    string decompressed = decompressText(compressed, root);
+    map<char, string> loadedCodes = loadCodes("codes.cod");
+
+    string decompressed = decompressTextFromCodes(compressed, loadedCodes);
 
     cout << "\nDecompressed Text: "
         << decompressed << endl;
@@ -56,7 +57,8 @@ int main()
 
     cout << "\nEncoded Size: "
         << compressed.size() << " bits\n";
-vector<unsigned char> packedData = packbits(compressed);
+
+    vector<unsigned char> packedData = packbits(compressed);
 
 cout << "\nPacked Size: "
      << packedData.size() << " bytes\n";

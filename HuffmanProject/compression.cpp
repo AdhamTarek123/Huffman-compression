@@ -1,14 +1,27 @@
 #include "Compression.h"
+#include <iostream>
 #include <fstream>
+#include <string>
+#include <map>
+#include <vector>
 
-string compressText(string text,
-    map<char, string> codes)
+using namespace std;
+
+string compressText(string text, map<char, string> codes)
 {
-    string compressed = "";
+    string compressed;
 
     for (char c : text)
     {
-        compressed += codes.at(c);
+        auto it = codes.find(c);
+
+        if (it == codes.end())
+        {
+            cerr << "Error: Character code not found!\n";
+            return "";
+        }
+
+        compressed += it->second;
     }
 
     return compressed;
@@ -22,6 +35,9 @@ vector<unsigned char> packbits(string bits)
 
     for (char bit : bits)
     {
+        if (bit != '0' && bit != '1')
+            continue;
+
         byte = (byte << 1) | (bit - '0');
         count++;
 
@@ -42,21 +58,17 @@ vector<unsigned char> packbits(string bits)
     return packedData;
 }
 
-bool writecompressedfile(string filename,
+bool writecompressedfile(
+    string filename,
     const vector<unsigned char>& packedData)
 {
     ofstream file(filename, ios::binary);
 
     if (!file)
-    {
         return false;
-    }
 
     for (unsigned char byte : packedData)
-    {
         file.put(static_cast<char>(byte));
-    }
 
-    file.close();
-    return !file.fail();
+    return file.good();
 }
