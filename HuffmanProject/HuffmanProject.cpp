@@ -31,7 +31,7 @@ int main()
 
     map<char, string> codes;
     generateCodes(root, "", codes);
-    saveCodes(codes);
+   
 
     cout << "\nHuffman Codes:\n";
     for (auto item : codes)

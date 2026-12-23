@@ -1,5 +1,5 @@
 #include "Decompression.h"
-
+#include <fstream>
 using namespace std;
 
 string decompressText(string compressed, Node* root)
