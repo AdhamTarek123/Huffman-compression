@@ -25,4 +25,4 @@ Node* buildHuffmanTree(map<char, int> frequency);
 
 void generateCodes(Node* root, string code,
     map<char, string>& codes);
-void saveCodes(map<char, string> codes, int originalBitCount);
+void saveCodes(map<char, string> codes, int originalBitCount, string filename = "codes.cod");

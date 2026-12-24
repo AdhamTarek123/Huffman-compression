@@ -1,5 +1,7 @@
 #include "Decompression.h"
 #include <fstream>
+#include <exception>
+
 using namespace std;
 
 string decompressText(string compressed, Node* root)
@@ -185,18 +187,37 @@ return root;
 }
 bool decompressFile(string filename)
 {
-    int originalBitcount =0;
-    Node* root = loadCodes("codes.cod", originalBitcount);
+   int originalBitcount = 0;
+Node* root = loadCodes(filename + ".cod", originalBitcount);
     if (root == nullptr)
     {
         cout << "Error loading codes\n";
         return false;
     }
-    vector<unsigned char> packedData=
-     readCompressedFile(filename);
-     string bits = unpackBits(packedData, originalBitcount);
+   vector<unsigned char> packedData;
+
+try
+{
+    packedData = readCompressedFile(filename);
+}
+catch (const std::exception& e)
+{
+    cout << "Error: " << e.what() << endl;
+    return false;
+}
+     string bits;
+
+try
+{
+    bits = unpackBits(packedData, originalBitcount);
+}
+catch (const std::exception& e)
+{
+    cout << "Error: " << e.what() << endl;
+    return false;
+}
      string text = decompressText(bits, root);
-     ofstream file ("restored.txt");
+     ofstream file("restored.txt", ios::binary);
      if(!file.is_open())
      return false;
 file << text;

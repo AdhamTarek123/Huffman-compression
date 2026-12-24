@@ -15,6 +15,7 @@ string decompressTextFromCodes(
     map<char, string> codes
 );
 
+
 vector<unsigned char> readCompressedFile(string filename);
 
 string unpackBits(
