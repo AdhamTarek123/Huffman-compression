@@ -69,11 +69,11 @@ if (text.empty())
     }
 
     string compressed = compressText(text, codes);
-saveCodes(codes, compressed.size());
+saveCodes(codes, compressed.size(), outputFile + ".cod");
     cout << "\nCompressed Text: "
         << compressed << endl;
 
-    map<char, string> loadedCodes = loadCodes("codes.cod");
+   map<char, string> loadedCodes = loadCodes(outputFile + ".cod");
 
     string decompressed = decompressTextFromCodes(compressed, loadedCodes);
 
@@ -98,7 +98,7 @@ if (packedData.size() > text.size())
 if (writecompressedfile(outputFile, packedData))
 {
     cout << "Binary file saved successfully!\n";
-    saveCodes(codes , compressed.size());
+   saveCodes(codes, compressed.size(), outputFile + ".cod");
     decompressFile(outputFile);
     vector<unsigned char> loadedData =
     readCompressedFile(outputFile);
