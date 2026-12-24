@@ -2,7 +2,8 @@
 #include <string>
 #include <map>
 #include <vector>
-
+#include <fstream>
+#include <iterator>
 #include "Frequency.h"
 #include "HuffmanTree.h"
 #include "Compression.h"
@@ -10,14 +11,42 @@
 
 using namespace std;
 
-int main()
+int main(int argc, char* argv[])
 {
     string text;
+string outputFile ="hello.txt.com";
+    if (argc == 3)
+{
+    string mode = argv[1];
+    string filename = argv[2];
+outputFile = filename + ".com";
+    if (mode == "decompress")
+    {
+        return decompressFile(filename) ? 0 : 1;
+    }
 
-    cout << "===== Huffman Compression =====\n";
+    ifstream file(filename, ios::binary);
+
+    if (!file.is_open())
+    {
+        cout << "Error opening file\n";
+        return 1;
+    }
+
+    text = string(istreambuf_iterator<char>(file),
+                  istreambuf_iterator<char>());
+}
+else
+{
     cout << "Enter your text: ";
     getline(cin, text);
+}
 
+if (text.empty())
+{
+    cout << "Empty input\n";
+    return 1;
+}
     map<char, int> frequency = calculateFrequency(text);
 
     cout << "\nFrequency Table:\n";
@@ -31,7 +60,6 @@ int main()
 
     map<char, string> codes;
     generateCodes(root, "", codes);
-    saveCodes(codes);
 
     cout << "\nHuffman Codes:\n";
     for (auto item : codes)
@@ -41,7 +69,7 @@ int main()
     }
 
     string compressed = compressText(text, codes);
-
+saveCodes(codes, compressed.size());
     cout << "\nCompressed Text: "
         << compressed << endl;
 
@@ -67,13 +95,13 @@ if (packedData.size() > text.size())
     cout << "error: compressed file is larger than original file\n";
     return 1;
 }
-if (writecompressedfile("hello.txt.com", packedData))
+if (writecompressedfile(outputFile, packedData))
 {
     cout << "Binary file saved successfully!\n";
     saveCodes(codes , compressed.size());
-    decompressFile("hello.txt.com");
+    decompressFile(outputFile);
     vector<unsigned char> loadedData =
-    readCompressedFile("hello.txt.com");
+    readCompressedFile(outputFile);
     string unpacked = unpackBits(loadedData, compressed.size());
     string restoredText = decompressText(unpacked, root);
     cout << "\nDecompressed From File: " << restoredText << "\n";

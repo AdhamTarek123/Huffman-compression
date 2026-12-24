@@ -1,4 +1,5 @@
 #include "Decompression.h"
+#include <fstream>
 
 using namespace std;
 
